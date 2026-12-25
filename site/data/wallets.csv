@@ -1,0 +1,18 @@
+Wallet,Version,Export,Import,Takes
+Sparrow,2.5.8,BIP 329; spreadsheets,BIP 329; spreadsheet with ID and label,"transactions, addresses, inputs, coins and wallet keys"
+Electrum,4.9.0,its own format; history as a spreadsheet,its own format,"transactions, addresses and coins"
+Bitcoin Core,32.99.0 (in development),spreadsheets,none,"nothing: a command sets one label at a time, on an address"
+Trezor Suite,27.1.0 (in development),BIP 329; spreadsheet,"BIP 329, with Suite Sync on",addresses and coins
+BitBoxApp,4.53.2,BIP 329; spreadsheet,BIP 329,transactions and accounts
+BlueWallet,8.0.6,BIP 329; spreadsheet,BIP 329; spreadsheet,transactions
+Nunchuk,2.9.8 for Android,BIP 329; its own format; spreadsheet,BIP 329; its own format,transactions and coins
+Specter Desktop,after 2.5.0,BIP 329; its own format; spreadsheets,BIP 329; its own format; Electrum's format; spreadsheet,addresses
+Bitcoin Safe,2.5.0a0 (in development),BIP 329; its own format; spreadsheets,BIP 329; its own format; Electrum's format,transactions and addresses
+Bitcoin Keeper,2.5.13,BIP 329,BIP 329,"transactions, addresses and coins"
+Cove,1.4.0 (in development),BIP 329; spreadsheet,BIP 329,"transactions, addresses, inputs and coins"
+Liana,16.0.0,BIP 329; spreadsheet; its own backup,only its own backup,nothing from another wallet
+Envoy,2.3.7,BIP 329; its own backup,only its own backup,nothing from another wallet
+Wasabi Wallet,newest source code,none in its menus; two commands list them,none,"nothing: a command sets one label at a time, on an address"
+Ledger Wallet,4.33.0 (formerly Ledger Live),none: its spreadsheet has no labels,none,nothing: it has no labels
+Zeus,13.3.0-alpha,spreadsheets,none,nothing
+Blockstream App,"3.7.0 for desktop, 5.7.1 for Android (formerly Blockstream Green)","spreadsheet, on a computer; none on Android",none,nothing

@@ -1,0 +1,150 @@
+/* The label tool. Each label is drawn as a luggage tag, and the count at the end as a ship's list of cargo. */
+.ferry { --gap: 1.1rem; margin: 1.75rem 0 3rem; }
+@media (min-width: 60rem) { .ferry { width: min(60rem, calc(100vw - 4rem)); margin-left: calc((100% - min(60rem, 100vw - 4rem)) / 2); } }
+.ferry [hidden] { display: none; }
+.ferry .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ferry .small { font-size: 0.9375rem; color: var(--muted); }
+.ferry p { margin: 0 0 0.75rem; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1.4rem 1.5rem 1rem; }
+.step + .step { margin-top: var(--gap); }
+.step h2 { margin: 0 0 1rem; font-size: 1.3rem; display: flex; align-items: center; gap: 0.65rem; }
+.step h2 .n { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border-radius: 50%; background: var(--sea); color: var(--on-sea); font: 700 1rem/1 system-ui, sans-serif; flex: none; }
+.step h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.ferry .button { appearance: none; border: 1px solid var(--sea); border-radius: 0.5rem; background: var(--sea); color: var(--on-sea); font: 600 1rem/1.3 system-ui, sans-serif; padding: 0.6rem 1.05rem; cursor: pointer; text-decoration: none; }
+.ferry .button:hover { background: var(--sea-deep); border-color: var(--sea-deep); }
+.ferry .button.plain { background: transparent; color: var(--link); border-color: var(--edge); }
+.ferry .button.plain:hover { background: var(--soft); border-color: var(--link); }
+.ferry .button.big { font-size: 1.1rem; padding: 0.75rem 1.4rem; }
+.ferry .button:disabled { opacity: 0.45; cursor: not-allowed; }
+label.button:has(+ input:focus-visible) { outline: 0.2rem solid var(--link); outline-offset: 0.15rem; }
+.ferry .link { appearance: none; border: 0; background: none; padding: 0.3rem 0.2rem; font: inherit; font-size: 0.9375rem; color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+
+.drop { border: 2px dashed var(--edge); border-radius: 0.75rem; padding: 1.4rem 1.25rem 0.75rem; text-align: center; background: var(--soft); transition: background 0.15s, border-color 0.15s; }
+.drop .buttons { justify-content: center; }
+.drop .small { max-width: 40rem; margin-inline: auto; }
+.drop-line { font-size: 1.125rem; }
+.drop.over { border-color: var(--sea); background: var(--sea-soft); }
+.busy .drop { padding: 0.9rem 1rem 0.2rem; }
+.busy .drop .small, .busy .drop-line { display: none; }
+.lock { margin-top: 1rem !important; }
+#paste-box { margin-top: 1rem; }
+#paste-box label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+#paste-text { width: 100%; font: 0.875rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 0.6rem 0.7rem; border: 1px solid var(--edge); border-radius: 0.5rem; background: var(--bg); color: var(--fg); margin-bottom: 0.6rem; }
+
+.files { list-style: none; margin: 1rem 0 0; padding: 0; }
+.files:empty { margin: 0; }
+.file { position: relative; border: 1px solid var(--line); border-left: 0.3rem solid var(--good); border-radius: 0.4rem; padding: 0.65rem 3rem 0.65rem 0.9rem; background: var(--bg); }
+.file + .file { margin-top: 0.5rem; }
+.file.stop { border-left-color: var(--warn); }
+.file.bad, .callout.bad { border-left-color: var(--danger); background: var(--danger-soft); }
+.file p { margin: 0; overflow-wrap: anywhere; }
+.file p + p { margin-top: 0.35rem; }
+.file .close { position: absolute; top: 0.35rem; right: 0.4rem; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 0.4rem; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.file .close:hover { background: var(--soft); color: var(--fg); }
+.file details { margin-top: 0.4rem; }
+.file summary { cursor: pointer; color: var(--warn); font-weight: 600; font-size: 0.9375rem; }
+.file details ul { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.9375rem; }
+.file details code { display: block; overflow-wrap: anywhere; margin-top: 0.15rem; }
+.columns select { font: inherit; padding: 0.2rem 0.3rem; border: 1px solid var(--edge); border-radius: 0.3rem; background: var(--card); color: var(--fg); max-width: 16rem; }
+.callout { border: 1px solid var(--line); border-left: 0.3rem solid var(--warn); border-radius: 0.4rem; padding: 0.75rem 1rem; }
+.callout.bad { margin-bottom: var(--gap); }
+.callout.bad p { margin: 0; }
+.callout.bad p + p { margin-top: 0.5rem; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.filter { border: 1px solid var(--edge); border-radius: 2rem; background: none; color: var(--fg); font: 600 0.9375rem/1.2 system-ui, sans-serif; padding: 0.45rem 0.85rem; cursor: pointer; }
+.filter .count { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 0.15rem; }
+.filter[data-filter=look] { border-color: var(--warn); }
+.filter[aria-pressed=true] { background: var(--sea); border-color: var(--sea); color: var(--on-sea); }
+.filter[aria-pressed=true] .count { color: inherit; }
+.search { flex: 1 1 15rem; max-width: 22rem; }
+.search input { width: 100%; font: inherit; padding: 0.45rem 0.8rem; border: 1px solid var(--edge); border-radius: 2rem; background: var(--bg); color: var(--fg); }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+
+.rows { list-style: none; margin: 0 0 1rem; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr) auto; gap: 0.35rem 1rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--line); margin: 0 !important; }
+.row > p { margin: 0; }
+.row .about { font-size: 0.9375rem; color: var(--muted); overflow-wrap: anywhere; }
+.kind { display: block; color: var(--fg); }
+.ref { appearance: none; border: 0; background: none; padding: 0; font: 0.875rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); cursor: copy; }
+.ref:hover { color: var(--link); }
+.ref::after { content: ""; display: inline-block; width: 0.5em; height: 0.6em; margin: 0 0.35em 0 0.55em; border: 1px solid; border-radius: 0.1em; box-shadow: 0.2em -0.2em 0 -1px var(--card), 0.2em -0.2em 0 0; }
+.ref[data-copied]::after { content: " copied"; width: auto; height: auto; margin: 0; border: 0; box-shadow: none; color: var(--good); font-family: system-ui, sans-serif; }
+.frozen { margin-left: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 1rem; background: var(--sea-soft); color: var(--link); font-size: 0.8125rem; font-weight: 600; }
+.where { display: block; font-size: 0.8125rem; }
+
+/* A luggage tag: a point at its left, a hole, and the label written on it. */
+.tag { position: relative; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18)); }
+.tag::before { content: ""; position: absolute; left: 0.95rem; top: 50%; width: 0.55rem; height: 0.55rem; margin-top: -0.275rem; border-radius: 50%; background: var(--card); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.35); z-index: 1; }
+.tag input { display: block; width: 100%; border: 0; border-radius: 0 0.4rem 0.4rem 0; padding: 0.6rem 0.9rem 0.6rem 2.2rem; background: var(--tag); color: var(--on-tag); font: 600 1rem/1.35 system-ui, sans-serif; clip-path: polygon(0.95rem 0, 100% 0, 100% 100%, 0.95rem 100%, 0 calc(100% - 0.85rem), 0 0.85rem); }
+.tag input::placeholder { color: inherit; opacity: 0.85; font-weight: 400; font-style: italic; }
+.tag input:hover { background: var(--tag-over); }
+.tag input:focus { outline: 0; background: var(--tag-over); box-shadow: inset 0 -0.2rem 0 var(--on-tag); }
+.do { display: flex; gap: 0.5rem; justify-content: flex-end; white-space: nowrap; }
+.row.out .tag { opacity: 0.45; filter: none; }
+.row.out .tag input { text-decoration: line-through; }
+.row.out .about { opacity: 0.7; }
+.note, .choices { grid-column: 2 / -1; font-size: 0.9375rem; }
+.note { padding-left: 1.35rem; position: relative; }
+.note::before { position: absolute; left: 0.1rem; font-weight: 700; }
+.note.look { color: var(--warn); }
+.note.look::before { content: "!"; left: 0.35rem; }
+.note.fixed { color: var(--good); }
+.note.fixed::before { content: "✓"; }
+.note.know { color: var(--muted); }
+.note.know::before { content: "i"; left: 0.4rem; font-family: ui-serif, Georgia, serif; font-style: italic; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.choice { text-align: left; border: 1px solid var(--edge); border-radius: 0.45rem; background: var(--bg); color: var(--fg); font: 0.9375rem/1.35 system-ui, sans-serif; padding: 0.4rem 0.7rem; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
+.choice span { display: block; color: var(--muted); font-size: 0.8125rem; }
+.choice:hover { border-color: var(--link); }
+.choice[aria-pressed=true] { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+
+.targets { border: 0; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; }
+.targets legend { padding: 0; margin-bottom: 0.6rem; float: left; width: 100%; }
+.targets label { display: flex; gap: 0.5rem; align-items: center; border: 1px solid var(--edge); border-radius: 2rem; padding: 0.5rem 1rem 0.5rem 0.75rem; cursor: pointer; line-height: 1.3; font-weight: 600; }
+.targets label:hover { background: var(--soft); }
+.targets label:has(:checked) { border-color: var(--sea); box-shadow: inset 0 0 0 1px var(--sea); background: var(--sea-soft); }
+.targets label:has(:focus-visible) { outline: 0.2rem solid var(--link); outline-offset: 0.15rem; }
+.targets input, .option input { accent-color: var(--sea); width: 1.1rem; height: 1.1rem; margin: 0; flex: none; }
+.option input { margin-top: 0.2rem; }
+.option label { display: flex; gap: 0.6rem; font-size: 0.9375rem; }
+.option.only { font-size: 0.9375rem; }
+.option.only label { display: inline; }
+.option.only select { font: inherit; padding: 0.3rem 0.4rem; border: 1px solid var(--edge); border-radius: 0.35rem; background: var(--card); color: var(--fg); max-width: 100%; }
+.option.only span { display: block; margin-top: 0.35rem; }
+.option.only span:empty { display: none; }
+
+.manifest { background: var(--soft); border-radius: 0.6rem; padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
+.manifest table { width: auto; font-size: 1rem; }
+.manifest caption { text-align: left; font-weight: 600; margin-bottom: 0.4rem; }
+.manifest td { border: 0; background: none !important; padding: 0.15rem 0.35rem; white-space: normal; }
+.manifest td.sign { color: var(--muted); padding: 0.15rem 0 0.15rem; width: 1rem; }
+.manifest td.number { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; padding-right: 0.6rem; }
+.manifest .total td { border-top: 2px solid var(--fg); font-weight: 700; padding-top: 0.35rem; }
+.manifest ul .link { padding: 0.1rem 0.2rem; }
+.manifest ul { margin: 0.2rem 0 0.3rem; padding-left: 1.1rem; font-size: 0.9375rem; font-weight: 400; color: var(--muted); }
+.next { border-top: 1px solid var(--line); margin-top: 0.4rem; padding-top: 1.1rem; }
+.next:focus, .step h2:focus, .file:focus, .callout.bad:focus { outline: 0; }
+.thanks { background: var(--tag); color: var(--on-tag); border-radius: 0.5rem; padding: 0.6rem 0.9rem; }
+.thanks a { color: inherit; font-weight: 700; }
+.hash { overflow-wrap: anywhere; font-size: 0.9375rem; color: var(--muted); }
+
+@media (max-width: 44rem) {
+  .step { padding: 1.1rem 1rem 0.6rem; border-radius: 0.7rem; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row .about { grid-column: 1; }
+  .kind { display: inline; margin-right: 0.35rem; }
+  .row .do { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: end; }
+  .ref { text-align: left; white-space: nowrap; }
+  .row .tag { grid-column: 1 / -1; }
+  .note, .choices { grid-column: 1 / -1; }
+  .search { max-width: none; }
+}
+@media (pointer: coarse) {
+  .ref { min-height: 2.25rem; }
+  .ferry .link { padding: 0.55rem 0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ferry * { transition: none !important; } }

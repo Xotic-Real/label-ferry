@@ -1,0 +1,13 @@
+# This manifest exists so that the same sources can be built and tested with rustc, and so that rustc can make
+# the WebAssembly file that the page runs. The command-line program is built by the Rattle compiler (see tools/).
+[package]
+name = "ferry"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ferry"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

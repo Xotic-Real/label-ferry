@@ -1,0 +1,24 @@
+Label Ferry
+Copyright 2026 the Label Ferry authors
+
+The programs in bin/ are built from the source in ferry/ and ssg/ and are linked with the standard library of
+Rattle (https://github.com/anthropics/rattle), which is Copyright 2026 Anthropic PBC and licensed under the Apache
+License 2.0. That library's licence and notices, and the licences of the projects that it adapts, are in
+third_party/rattle/.
+
+ferry/src/words.txt is the English word list of BIP 39 (https://github.com/bitcoin/bips/tree/master/bip-0039), by
+Marek Palatinus, Pavol Rusnak, Aaron Voisine and Sean Bowe, under the MIT License.
+
+ferry/src/shamir.txt is the word list of SLIP 39, as it is in python-shamir-mnemonic
+(https://github.com/trezor/python-shamir-mnemonic), Copyright 2019 SatoshiLabs, under the MIT License, which is in
+third_party/shamir/.
+
+ferry/src/fixtures/bip-0329.jsonl is the example in BIP 329 (https://github.com/bitcoin/bips/blob/master/bip-0329.mediawiki),
+by Craig Raw, under the BSD 2-Clause License. Both licences are in third_party/bips/.
+
+site/tool/ferry.wasm is built by the Rust compiler from the source in ferry/ and has parts of the Rust standard library
+in it, which is licensed under the Apache License 2.0 and the MIT License (https://www.rust-lang.org/policies/licenses).
+
+What each wallet does was read from its published source code. No code of any wallet is in this repository.
+
+This project is not affiliated with or endorsed by Anthropic or by the maker of any wallet.

@@ -1,0 +1,126 @@
+<section class="ferry" id="ferry" aria-label="The label tool">
+<noscript><p class="callout"><strong>This tool needs JavaScript.</strong> It works on your own computer and sends nothing anywhere. Without JavaScript you can use the <a href="{{source}}">command-line program</a>, which does the same.</p></noscript>
+<div class="callout bad" id="broken" role="alert" tabindex="-1" hidden></div>
+
+<div class="step" id="step-open">
+<h2 id="open-files"><span class="n" aria-hidden="true">1</span> Open your label files</h2>
+<div class="drop" id="drop">
+<p class="drop-line">Drop them here, or</p>
+<p class="buttons">
+<label class="button" for="pick">Choose files</label><input class="unseen" id="pick" type="file" multiple>
+<button class="button plain" id="paste" type="button" aria-expanded="false" aria-controls="paste-box">Paste text</button>
+<button class="button plain" id="example" type="button">Try it with made-up labels</button>
+</p>
+<p class="small">Label files from Sparrow, Electrum, Specter and any wallet that follows BIP&nbsp;329. Spreadsheets (CSV) from those, Bitcoin Core, Trezor Suite, the BitBoxApp, or your own. Open several, and they are joined.</p>
+</div>
+<div id="paste-box" hidden>
+<label for="paste-text">The text of a label file</label>
+<textarea id="paste-text" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<p class="buttons"><button class="button" id="paste-open" type="button">Open this text</button></p>
+</div>
+<ul class="files" id="files"></ul>
+<p class="small lock"><strong>Your labels stay here.</strong> The tool works inside this page, and the page tells your browser to refuse every connection it could make. To be sure, turn off your internet first: it works just the same. Never open a file with your recovery words or private keys in it, here or anywhere else.</p>
+</div>
+
+<div class="step" id="step-check" hidden>
+<h2 id="check-labels" tabindex="-1"><span class="n" aria-hidden="true">2</span> Check your labels</h2>
+<div class="bar">
+<div class="filters" id="filters" role="group" aria-label="Which labels to show"></div>
+<label class="search"><span class="unseen">Find a label, an address or an ID</span><input id="query" type="search" placeholder="Find a label, address or ID" spellcheck="false" autocomplete="off"></label>
+</div>
+<p class="small" id="found" aria-live="polite"></p>
+<ul class="rows" id="rows"></ul>
+<p class="buttons"><button class="button plain" id="more" type="button" hidden>Show more</button></p>
+</div>
+
+<div class="step" id="step-save" hidden>
+<h2 id="save-labels"><span class="n" aria-hidden="true">3</span> Save them for your new wallet</h2>
+<fieldset class="targets" id="targets">
+<legend>Where are they going? Each wallet takes in something different, and the file is made for the one that you choose.</legend>
+<label><input type="radio" name="target" value="sparrow" checked> Sparrow</label>
+<label><input type="radio" name="target" value="electrum"> Electrum</label>
+<label><input type="radio" name="target" value="bitbox"> BitBoxApp</label>
+<label><input type="radio" name="target" value="keeper"> Bitcoin Keeper</label>
+<label><input type="radio" name="target" value="safe"> Bitcoin Safe</label>
+<label><input type="radio" name="target" value="bluewallet"> BlueWallet</label>
+<label><input type="radio" name="target" value="cove"> Cove</label>
+<label><input type="radio" name="target" value="nunchuk"> Nunchuk</label>
+<label><input type="radio" name="target" value="specter"> Specter Desktop</label>
+<label><input type="radio" name="target" value="trezor"> Trezor Suite</label>
+<label><input type="radio" name="target" value="standard"> Another wallet that reads BIP&nbsp;329</label>
+<label><input type="radio" name="target" value="table"> A spreadsheet</label>
+</fieldset>
+<p class="option only" id="only-line" hidden><label for="only">Save the labels of</label> <select id="only"></select> <span id="only-words"></span></p>
+<p class="option" id="origin-line" hidden><label><input type="checkbox" id="origin"> <span id="origin-words"></span></label></p>
+<div class="manifest" id="manifest"></div>
+<p class="unseen" id="status" aria-live="polite"></p>
+<p class="buttons"><button class="button big" id="save" type="button">Save</button> <button class="button plain" id="report" type="button">Save the report</button></p>
+<div class="next" id="next" tabindex="-1" hidden>
+<h3 id="next-title">Saved. What to do now</h3>
+<ol class="to" data-to="sparrow">
+<li>Open the wallet and wait until its transactions are there.</li>
+<li>Save a copy of the wallet, in case you want to go back: <b>File</b>, then <b>Export Wallet</b>, then <b>Sparrow</b>.</li>
+<li>Choose <b>File</b>, then <b>Import Wallet</b>. Find <b>Labels</b> in the list, choose <b>Import File</b> and pick <code>labels.jsonl</code>.</li>
+<li>Sparrow closes the window and doesn’t say how many labels it took. Look for a few that you know.</li>
+</ol>
+<ol class="to" data-to="electrum" hidden>
+<li>Copy your wallet file first, in case you want to go back: <b>File</b>, then <b>Save backup</b>.</li>
+<li>Choose <b>Wallet</b>, then <b>Labels</b>, then <b>Import</b>, and pick <code>labels.json</code>. A label that is there already is replaced.</li>
+<li>Electrum says that the labels were imported even if none of them fits. Look for a few that you know.</li>
+</ol>
+<ol class="to" data-to="bitbox" hidden>
+<li>Connect your BitBox, or make sure that its accounts are in view, since only those take in notes.</li>
+<li>Choose <b>Settings</b>, then <b>General</b>. Under <b>Manage notes</b>, choose <b>Import notes</b> and pick <code>labels.jsonl</code>.</li>
+<li>The app says how many notes it changed. Look for a few that you know.</li>
+</ol>
+<ol class="to" data-to="keeper" hidden>
+<li>If you aren’t on your phone now, get <code>labels.jsonl</code> onto it in a way that you trust, such as a cable.</li>
+<li>Open the wallet, choose its settings button, then <b>Import/Export Wallet Labels</b>, then <b>Import Labels</b>.</li>
+<li>Keeper keeps your old label beside a new one for the same thing, and for a transaction it shows only the old one. Look for a few that you know.</li>
+</ol>
+<ol class="to" data-to="safe" hidden>
+<li>Copy your wallet file first, in case you want to go back.</li>
+<li>Open the wallet and choose <b>Addresses</b>. In the gear menu, choose <b>Import labels and categories</b>, then <b>Exchange format (BIP329)</b>, and pick <code>labels.jsonl</code>.</li>
+<li>If something looks wrong, <b>Restore labels and categories snapshot</b> in the same menu brings back the labels that were replaced. Those that were added stay, and only the copy of your wallet file is without them.</li>
+</ol>
+<ol class="to" data-to="bluewallet" hidden>
+<li>If you aren’t on your phone now, get <code>labels.jsonl</code> onto it in a way that you trust, such as a cable.</li>
+<li>Open the wallet’s details. In the <b>Transactions</b> box, choose the button with three dots, then <b>Import Notes</b>, and pick the file.</li>
+<li>If a note is there already, BlueWallet asks which one to keep.</li>
+</ol>
+<ol class="to" data-to="cove" hidden>
+<li>If you aren’t on your phone now, get <code>labels.jsonl</code> onto it in a way that you trust, such as a cable.</li>
+<li>Open the wallet, choose the menu at the top right, then <b>Import Labels</b>, and pick the file. Labels that are there already are replaced.</li>
+<li>Cove doesn’t check that the labels belong to the wallet that is open. Look for a few that you know.</li>
+</ol>
+<ol class="to" data-to="nunchuk" hidden>
+<li>If you aren’t on your phone now, get <code>labels.jsonl</code> onto it in a way that you trust, such as a cable.</li>
+<li>Open the wallet, then its menu, then <b>View wallet config</b>. In the <b>More</b> menu, choose <b>Import labels</b>, then <b>BIP329</b>, and pick the file. Labels that are there already are replaced.</li>
+<li>Nunchuk says that the import is complete, whatever it took. Look for a few that you know.</li>
+</ol>
+<ol class="to" data-to="specter" hidden>
+<li>Open the wallet in Specter and save the labels that it has now, since the import replaces them: <b>Settings</b>, then <b>Export</b>, then <b>Wallet labels (BIP-329)</b>.</li>
+<li>Choose <b>Settings</b>, then <b>Advanced</b>.</li>
+<li>Under <b>Import wallet labels</b>, upload <code>labels.json</code> and choose <b>Import</b>. This is Electrum’s format, since Specter takes more from it than from BIP&nbsp;329.</li>
+<li>Specter says how many labels it took.</li>
+</ol>
+<ol class="to" data-to="trezor" hidden>
+<li>In the settings of Trezor Suite on a computer, under <b>Labeling</b>, choose <b>Suite Sync</b>. Without it there is no import, and it works with the Trezor Safe 3, 5 and 7 only.</li>
+<li>Open <span id="account">the account that the labels are from</span>, then <b>Details</b>. Under <b>Transaction labels</b>, choose <b>Import</b> and pick <code>labels.jsonl</code>.</li>
+<li>In Suite on a phone, switch on <b>Suite Sync</b> in the settings. <b>Transaction labels</b>, with <b>Import</b>, is in the settings of the account.</li>
+<li>Suite puts every label of the file into the account that is open, whichever that is. So each account needs its own file.</li>
+</ol>
+<ol class="to" data-to="standard" hidden>
+<li>Copy your wallet file first, in case you want to go back.</li>
+<li>Look for an import of labels in your wallet, often called <b>Labels</b> or <b>BIP&nbsp;329</b>, and pick <code>labels.jsonl</code>.</li>
+<li>Many wallets skip what they can’t use without a word. Look for a few labels that you know.</li>
+</ol>
+<ol class="to" data-to="table" hidden>
+<li>Open <code>labels.csv</code> in a spreadsheet and change the <b>label</b> column as you like. Leave the other columns alone.</li>
+<li>Save it as CSV again, open it here, and save it for your wallet.</li>
+</ol>
+<p class="small">When it’s done, delete the label files, or keep them somewhere encrypted. They can’t spend your bitcoin, but they show which coins are yours and what they were for.</p>
+{{tip}}
+</div>
+</div>
+</section>
